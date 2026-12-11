@@ -1,0 +1,9 @@
+{
+  "info": {"name": "Top Clients API", "_postman_id": "f8f5ac76-0d83-4b4f-bc5c-8f3b5e1c42d0", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8000"}],
+  "item": [
+    {"name": "Health", "request": {"method": "GET", "url": "{{baseUrl}}/health"}},
+    {"name": "Available periods", "request": {"method": "GET", "url": "{{baseUrl}}/api/periods"}},
+    {"name": "Top clients — custom period", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/clients/top?from=2026-12-01&to=2026-12-10&limit=10", "host": ["{{baseUrl}}"], "path": ["api", "clients", "top"], "query": [{"key": "from", "value": "2026-12-01"}, {"key": "to", "value": "2026-12-10"}, {"key": "limit", "value": "10"}]}}}
+  ]
+}

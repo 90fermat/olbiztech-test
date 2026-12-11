@@ -1,0 +1,10 @@
+services:
+  top-clients:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_TIMEZONE: Africa/Douala
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Top Clients · Transaction Insights</title>
+    <style>
+        :root {
+            --ink: #172033;
+            --muted: #718096;
+            --line: #e8edf4;
+            --bg: #f5f7fb;
+            --blue: #315efb;
+            --green: #138a62
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            padding: 22px max(22px, calc((100% - 1180px)/2));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -.4px
+        }
+
+        .brand span {
+            color: var(--blue)
+        }
+
+        .status {
+            font-size: 12px;
+            color: var(--green);
+            font-weight: 700
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 34px auto;
+            padding: 0 22px
+        }
+
+        .intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 18px;
+            margin-bottom: 24px
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--blue)
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 36px);
+            letter-spacing: -1.2px;
+            margin: 5px 0
+        }
+
+        .sub {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .panel,
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #15254a08
+        }
+
+        .filters {
+            padding: 18px;
+            display: flex;
+            align-items: end;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b
+        }
+
+        .field select,
+        .field input {
+            height: 42px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            padding: 0 12px;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+            min-width: 145px
+        }
+
+        .dates {
+            display: flex;
+            gap: 10px
+        }
+
+        .btn {
+            height: 42px;
+            border: 0;
+            border-radius: 9px;
+            padding: 0 20px;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            filter: brightness(.94)
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 18px 0
+        }
+
+        .card {
+            padding: 19px
+        }
+
+        .metric-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .metric-value {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            margin-top: 6px
+        }
+
+        .metric-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 3px
+        }
+
+        .results {
+            overflow: hidden
+        }
+
+        .table-head {
+            padding: 20px 22px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .table-head h2 {
+            font-size: 17px;
+            margin: 0
+        }
+
+        .period-label {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 15px 22px;
+            border-bottom: 1px solid #eef1f6
+        }
+
+        th {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            color: var(--muted);
+            background: #fbfcfe
+        }
+
+        td {
+            font-size: 14px
+        }
+
+        tbody tr:last-child td {
+            border: 0
+        }
+
+        .rank {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #eef2ff;
+            color: var(--blue);
+            display: inline-grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .client {
+            font-weight: 700
+        }
+
+        .amount {
+            font-weight: 800;
+            font-variant-numeric: tabular-nums
+        }
+
+        .count {
+            color: var(--muted)
+        }
+
+        .bar-wrap {
+            height: 7px;
+            background: #edf1f7;
+            border-radius: 8px;
+            overflow: hidden;
+            min-width: 90px
+        }
+
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #315efb, #6d8bff);
+            border-radius: 8px
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 45px 15px
+        }
+
+        .error {
+            color: #b42318;
+            padding: 16px
+        }
+
+        .foot {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 16px 2px 30px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        @media(max-width:700px) {
+            main {
+                margin: 24px auto;
+                padding: 0 14px
+            }
+
+            header {
+                padding: 16px 14px
+            }
+
+            .intro {
+                display: block
+            }
+
+            .filters {
+                align-items: stretch
+            }
+
+            .field,
+            .field select,
+            .field input {
+                width: 100%
+            }
+
+            .dates {
+                width: 100%
+            }
+
+            .dates .field {
+                flex: 1;
+                min-width: 0
+            }
+
+            .btn {
+                width: 100%
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+
+            .metric-value {
+                font-size: 23px
+            }
+
+            th,
+            td {
+                padding: 12px 10px
+            }
+
+            .hide-mobile {
+                display: none
+            }
+
+            .table-head {
+                padding: 16px
+            }
+
+            .period-label {
+                text-align: right
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">OLBIZ<span>TECH</span> <span style="color:#9aa6b8;font-weight:500">/ Insights</span></div>
+        <div class="status">● API CONNECTED</div>
+    </header>
+    <main>
+        <section class="intro">
+            <div>
+                <div class="eyebrow">Business intelligence</div>
+                <h1>Top clients</h1>
+                <p class="sub">Discover your highest-value clients across any period.</p>
+            </div>
+        </section>
+        <section class="panel filters">
+            <div class="field"><label for="preset">PERIOD</label><select id="preset">
+                    <option value="today">Today</option>
+                    <option value="yesterday">Yesterday</option>
+                    <option value="last_week">Last week (7 days)</option>
+                    <option value="last_28_days">Last 28 days</option>
+                    <option value="custom">Custom dates</option>
+                </select></div>
+            <div class="dates hidden" id="customDates">
+                <div class="field"><label for="from">FROM</label><input type="date" id="from"></div>
+                <div class="field"><label for="to">TO</label><input type="date" id="to"></div>
+            </div>
+            <div class="field"><label for="limit">SHOW</label><select id="limit">
+                    <option>10</option>
+                    <option>20</option>
+                    <option>50</option>
+                    <option>100</option>
+                </select></div>
+            <button class="btn" id="apply">Apply filters</button>
+        </section>
+        <section class="metrics">
+            <div class="card">
+                <div class="metric-label">SUCCESSFUL TRANSACTION VALUE</div>
+                <div class="metric-value" id="totalAmount">—</div>
+                <div class="metric-note">All successful transactions in period · XAF</div>
+            </div>
+            <div class="card">
+                <div class="metric-label">SUCCESSFUL TRANSACTIONS</div>
+                <div class="metric-value" id="totalCount">—</div>
+                <div class="metric-note">Completed transactions only</div>
+            </div>
+            <div class="card">
+                <div class="metric-label">CLIENTS RANKED</div>
+                <div class="metric-value" id="clientCount">—</div>
+                <div class="metric-note">Unique normalized client names</div>
+            </div>
+        </section>
+        <section class="panel results">
+            <div class="table-head">
+                <h2>Client ranking</h2>
+                <div class="period-label" id="periodLabel">Loading…</div>
+            </div>
+            <div style="overflow-x:auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Client</th>
+                            <th>Total amount (XAF)</th>
+                            <th class="hide-mobile">Transactions</th>
+                            <th class="hide-mobile">Share of top client</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows">
+                        <tr>
+                            <td colspan="5" class="empty">Loading data…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="error" class="error hidden"></div>
+        </section>
+        <p class="foot">Ranking is based on the sum of successful transaction amounts. Client labels with a prefix such
+            as “123 - ” are grouped with the matching unprefixed client name. Date ranges are inclusive. Timezone:
+            Africa/Douala.</p>
+    </main>
+    <script>
+        const $ = id => document.getElementById(id); let presets = {};
+        const fmt = n => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(Number(n || 0));
+        function setDates(p) { $('from').value = p.from; $('to').value = p.to }
+        async function loadPresets() { const r = await fetch('/api/periods'); if (!r.ok) throw Error('Could not load periods'); presets = await r.json(); setDates(presets.today); }
+        function selectedDates() { const p = $('preset').value; return p === 'custom' ? { from: $('from').value, to: $('to').value } : presets[p] }
+        async function refresh() {
+            const p = selectedDates(); $('error').classList.add('hidden'); if (!p?.from || !p?.to) { $('error').textContent = 'Please select both dates.'; $('error').classList.remove('hidden'); return } if (p.from > p.to) { $('error').textContent = 'Start date must be on or before end date.'; $('error').classList.remove('hidden'); return }
+            $('rows').innerHTML = '<tr><td colspan="5" class="empty">Loading…</td></tr>';
+            try {
+                const q = new URLSearchParams({ from: p.from, to: p.to, limit: $('limit').value }); const r = await fetch('/api/clients/top?' + q); const d = await r.json(); if (!r.ok) throw Error(d.detail || 'API error'); $('totalAmount').textContent = fmt(d.summary.successful_amount) + ' XAF'; $('totalCount').textContent = fmt(d.summary.successful_transaction_count); $('clientCount').textContent = fmt(d.summary.unique_clients_count); $('periodLabel').textContent = p.from + ' → ' + p.to;
+                if (!d.clients.length) { $('rows').innerHTML = '<tr><td colspan="5" class="empty">No successful transactions found for this period.</td></tr>'; return }
+                const max = Number(d.clients[0].total_amount) || 1; $('rows').innerHTML = d.clients.map((c, i) => `<tr><td><span class="rank">${i + 1}</span></td><td class="client">${escapeHtml(c.client_name)}</td><td class="amount">${fmt(c.total_amount)}</td><td class="count hide-mobile">${fmt(c.transaction_count)}</td><td class="hide-mobile"><div class="bar-wrap"><div class="bar" style="width:${Math.max(2, Number(c.total_amount) / max * 100)}%"></div></div></td></tr>`).join('');
+            } catch (e) { $('rows').innerHTML = ''; $('error').textContent = e.message; $('error').classList.remove('hidden') }
+        }
+        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+        $('preset').addEventListener('change', () => { $('customDates').classList.toggle('hidden', $('preset').value !== 'custom'); if ($('preset').value !== 'custom' && presets[$('preset').value]) setDates(presets[$('preset').value]); }); $('apply').addEventListener('click', refresh); $('limit').addEventListener('change', refresh);
+        loadPresets().then(refresh).catch(e => { $('error').textContent = e.message; $('error').classList.remove('hidden') });
+    </script>
+</body>
+
+</html>
