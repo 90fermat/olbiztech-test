@@ -55,7 +55,7 @@ def health():
 def top_clients(
     start_date: str = Query(..., alias='from', description='Inclusive start date, YYYY-MM-DD'),
     end_date: str = Query(..., alias='to', description='Inclusive end date, YYYY-MM-DD'),
-    limit: int = Query(10, ge=1, le=100),
+    limit: int = Query(10, ge=1, le=500),
 ):
     start = parse_date(start_date, 'from')
     end = parse_date(end_date, 'to')
@@ -73,7 +73,7 @@ def top_clients(
             FROM transactions
             WHERE status = 'Success'
               AND created_on >= ? AND created_on < ?
-            GROUP BY client_key
+            GROUP BY client_name
             ORDER BY total_amount DESC, transaction_count DESC, client_name COLLATE NOCASE ASC
             LIMIT ?
         ''', (start_ts, end_exclusive, limit)).fetchall()
@@ -86,7 +86,7 @@ def top_clients(
             WHERE status='Success' AND created_on >= ? AND created_on < ?
         ''', (start_ts, end_exclusive)).fetchone()[0]
         unique_clients = conn.execute('''
-            SELECT COUNT(DISTINCT client_key) FROM transactions
+            SELECT COUNT(DISTINCT client_name) FROM transactions
             WHERE status='Success' AND created_on >= ? AND created_on < ?
         ''', (start_ts, end_exclusive)).fetchone()[0]
         return {
