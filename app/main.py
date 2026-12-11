@@ -61,7 +61,7 @@ def top_clients(
     end = parse_date(end_date, 'to')
     if start > end:
         raise HTTPException(status_code=422, detail='from must be on or before to')
-    # Half-open interval prevents missing transactions with a time component on the end date.
+    
     start_ts = start.isoformat() + ' 00:00:00'
     end_exclusive = (end + timedelta(days=1)).isoformat() + ' 00:00:00'
     conn = get_db()
